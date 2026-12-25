@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa do Recomeço 2027 – Quiz</title>
+<style>
+@font-face{font-family:P;font-weight:400;font-display:swap;src:url(fonts/pj-400.woff2) format('woff2')}
+@font-face{font-family:P;font-weight:600;font-display:swap;src:url(fonts/pj-600.woff2) format('woff2')}
+@font-face{font-family:P;font-weight:700;font-display:swap;src:url(fonts/pj-700.woff2) format('woff2')}
+@font-face{font-family:P;font-weight:800;font-display:swap;src:url(fonts/pj-800.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;font-family:P,system-ui,sans-serif;background:#F4FAF6;color:#0F2A1A;line-height:1.45}
+.top{position:sticky;top:0;background:#fff;border-bottom:1px solid #E2EDE6;padding:12px 16px;z-index:5}
+.top b{display:block;text-align:center;font-size:14px;color:#15803D;font-weight:800;letter-spacing:.3px}
+.bar{height:7px;background:#E2EDE6;border-radius:9px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16A34A,#22C55E);transition:width .5s}
+main{max-width:480px;margin:0 auto;padding:22px 18px 60px}
+.s{display:none;animation:in .35s ease}.s.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:27px;line-height:1.18;margin:6px 0 12px;font-weight:800}h2{font-size:22px;line-height:1.22;margin:4px 0 14px;font-weight:800}
+.g{color:#16A34A}.lead{color:#3F5A49;font-size:16px;margin:0 0 18px}
+.selos{display:flex;gap:8px;justify-content:center;margin:18px 0}.selos span{background:#fff;border:1px solid #D6E7DC;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid #DCEBE1;border-radius:14px;padding:15px 16px;margin:0 0 10px;font:600 16px P,sans-serif;color:#0F2A1A;cursor:pointer;transition:.15s}
+.op:hover{border-color:#86EFAC}.op.sel{border-color:#16A34A;background:#F0FDF4}.op em{font-style:normal;font-size:22px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:17px;background:#16A34A;color:#fff;font:800 16px P,sans-serif;letter-spacing:.3px;cursor:pointer;box-shadow:0 6px 0 #0F7A35;margin-top:18px;text-align:center;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #0F7A35}.btn.out{background:#fff;color:#15803D;border:2px solid #16A34A;box-shadow:none}
+.card{background:#fff;border-radius:16px;padding:18px;border:1px solid #E2EDE6;margin:12px 0}
+.furo{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.furo em{font-style:normal;font-size:24px}.furo b{display:block}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.cmp div{border-radius:14px;padding:14px;font-size:14px}.cmp .n{background:#FEF2F2;color:#7F1D1D}.cmp .y{background:#DCFCE7;color:#14532D}.cmp h4{margin:0 0 8px;font-size:14px}.cmp p{margin:0 0 8px}
+.load{text-align:center;padding-top:40px}.ring{width:120px;height:120px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;font:800 28px P;color:#15803D;background:conic-gradient(#16A34A var(--p,0%),#E2EDE6 0)}.ring span{background:#F4FAF6;width:96px;height:96px;border-radius:50%;display:grid;place-items:center}
+.alerta{background:#DC2626;color:#fff;border-radius:14px;padding:14px;font-weight:800;text-align:center;font-size:16px}
+.perfil{text-align:center}.perfil small{color:#3F5A49;font-weight:600}.perfil b{display:block;font-size:24px;color:#15803D;margin:4px 0}
+.term{margin:8px 0}.term label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.term div{height:10px;background:#E2EDE6;border-radius:9px;margin-top:5px;overflow:hidden}.term i{display:block;height:100%;border-radius:9px}
+ol.pc{padding-left:20px;margin:6px 0}ol.pc li{margin:6px 0;font-weight:600}
+.timer{background:#0F2A1A;color:#fff;text-align:center;padding:10px;border-radius:12px;font-weight:700;font-size:14px}.timer b{color:#FACC15;font-size:17px}
+.mock{width:100%;border-radius:14px;margin:10px 0}
+ul.ck{list-style:none;padding:0;margin:8px 0}ul.ck li{padding:5px 0 5px 26px;position:relative}ul.ck li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:800}
+.bon{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bon img{width:100%;border-radius:10px}
+.prints{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px}.prints img{height:300px;border-radius:16px;flex:none}
+.plano{background:#fff;border:2px solid #DCEBE1;border-radius:18px;padding:18px;margin:14px 0;text-align:center}.plano.dest{border-color:#16A34A;box-shadow:0 10px 24px rgba(22,163,74,.15)}
+.plano .tag{display:inline-block;background:#FACC15;color:#422006;font-weight:800;font-size:12px;border-radius:99px;padding:4px 12px}
+.plano s{color:#94A3B8}.plano .p{font-size:38px;font-weight:800;color:#15803D;margin:2px 0}
+.gar{text-align:center}.gar svg{width:150px;height:150px}
+details{background:#fff;border:1px solid #E2EDE6;border-radius:12px;padding:12px 14px;margin:8px 0}summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0;color:#3F5A49}
+.aviso{font-size:12px;color:#64748B;text-align:center;margin-top:24px}
+.nota{background:#FEF9C3;border:1px dashed #CA8A04;color:#713F12;font-size:12.5px;border-radius:10px;padding:8px 10px;margin:10px 0}
+.stk{text-align:left;margin:12px 0 0;font-size:14px}.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #DCEBE1}.ln span:last-child{white-space:nowrap;color:#64748B;font-weight:700}.ln.tot{border:0;font-weight:800;font-size:15px}.ln.no{color:#94A3B8}.bcard{display:flex;gap:12px;background:#fff;border:1px solid #E2EDE6;border-radius:14px;padding:10px;margin:10px 0;align-items:center}.bcard img{width:96px;max-height:120px;object-fit:cover;object-position:top;border-radius:10px;flex:none}.bcard small{color:#15803D;font-weight:800}.bcard b{display:block}.bcard p{margin:2px 0 4px;font-size:13.5px;color:#3F5A49}.bcard s{color:#94A3B8}.bcard strong{color:#16A34A}.ef{margin:8px 0;font-size:13.5px;font-weight:600}.ef div{height:12px;background:#EEF2EF;border-radius:9px;margin-top:4px;overflow:hidden}.ef i{display:block;height:100%;border-radius:9px}.ef.win{color:#15803D;font-weight:800}.fut{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.fut div{background:linear-gradient(160deg,#fff,#F0FDF4);border:1px solid #BBF7D0;border-radius:16px;padding:14px 12px;text-align:center}.fut em{font-style:normal;font-size:30px;display:block}.fut b{display:block;font-size:14.5px;margin-top:4px}.fut span{font-size:13px;color:#3F5A49}.tbox{background:#FEF2F2;border:2px dashed #DC2626;border-radius:14px;padding:12px;text-align:center;margin-top:22px;font-size:14px;color:#7F1D1D}.tclk{margin-top:6px;font-weight:700}.tclk b{display:inline-block;background:#DC2626;color:#fff;border-radius:8px;padding:3px 10px;font-size:18px;margin-left:4px}
+.trust{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#64748B;font-weight:600}.trust span{display:flex;align-items:center;gap:4px}.trust svg{width:14px;height:14px;fill:none;stroke:#16A34A;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.furos{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px}.fu{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:12px 14px;border:1px solid #E2EDE6}.fu .ico{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;flex:none}.fu .ico svg{width:38px;height:38px}.g1 .ico{background:#FEF3C7}.g2 .ico{background:#FEE2E2}.g3 .ico{background:#FEF9C3}.fu b{display:block;font-size:17px}.fu span{font-size:14.5px;color:#3F5A49}
+.dado{display:flex;align-items:center;gap:14px;margin:12px 0}.dado p{margin:0;font-weight:600;font-size:15px}.ring2{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) var(--p),#EEF2EF 0)}.ring2 span{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--c)}
+.gar svg{width:170px;height:170px;filter:drop-shadow(0 8px 12px rgba(120,80,5,.3))}
+.fut b{font-size:15px}.fut div{padding:16px 10px}.tbar{background:#B91C1C;color:#fff;font-weight:800;text-align:center;padding:10px;border-radius:14px 14px 0 0;margin-top:22px;font-size:15px}.tbar b{display:inline-block;background:#1F1F1F;color:#F87171;border-radius:8px;padding:3px 12px;margin-left:8px;font-size:18px;letter-spacing:1px}.eco{display:inline-block;background:#15803D;color:#fff;font-weight:800;font-size:12.5px;border-radius:99px;padding:6px 14px;margin-top:10px}.so{color:#DC2626;font-weight:700;font-size:13px;margin-top:8px}</style></head><body>
+<div class="top"><b>MAPA DO RECOMEÇO 2027</b><div class="bar"><i id="pb"></i></div></div>
+<main id="m">
+
+<section class="s on" data-s="capa" style="text-align:center">
+<h1 style="font-size:24px;margin-bottom:2px">O SEGREDO DO <span class="g">DINHEIRO QUE SOBRA</span></h1>
+<p style="margin:0 0 12px;color:#3F5A49;font-size:14px">Sem cortar tudo o que você gosta.</p>
+<img class="mock" src="img/mockup-principal.webp" alt="Mapa do Recomeço 2027">
+<p class="lead" style="font-size:15px">Em 1 minuto, descubra por que o seu dinheiro some antes do fim do mês e receba o seu mapa.</p>
+<button class="btn" data-go style="margin-top:6px">QUERO MEU DINHEIRO SOBRANDO</button>
+<p style="font-size:12.5px;color:#3F5A49;margin-top:12px">✓ Avaliação gratuita &nbsp; ✓ Mapa feito pro seu bolso</p>
+</section>
+
+<section class="s" data-s="p1" data-q="p1">
+<h2>Quando chega o fim do mês, o que você sente?</h2>
+<button class="op" data-v="aperto ao ver o saldo zerado"><em>😮‍💨</em>Aperto de ver o saldo zerado</button>
+<button class="op" data-v="raiva de trabalhar o mês inteiro pra nada"><em>😤</em>Raiva: trabalhei o mês inteiro pra nada</button>
+<button class="op" data-v="culpa de ter gastado com besteira" data-k="culpa"><em>😔</em>Culpa de ter gastado com besteira</button>
+<button class="op" data-v="medo de abrir o app do banco"><em>😰</em>Medo de abrir o app do banco</button>
+</section>
+
+<section class="s" data-s="p2" data-q="p2">
+<h2>Qual dessas frases saiu da sua boca este mês?</h2>
+<button class="op" data-v="Mês que vem eu me organizo" data-k="adia"><em>💬</em>"Mês que vem eu me organizo"</button>
+<button class="op" data-v="Não sei pra onde foi meu dinheiro" data-k="vaza"><em>💬</em>"Não sei pra onde foi meu dinheiro"</button>
+<button class="op" data-v="Vou pagar só o mínimo do cartão" data-k="juros"><em>💬</em>"Vou pagar só o mínimo do cartão"</button>
+<button class="op" data-v="Janeiro vai me quebrar" data-k="jan"><em>💬</em>"Janeiro vai me quebrar"</button>
+</section>
+
+<section class="s" data-s="v1">
+<h2>Não é falta de dinheiro. <span class="g">É dinheiro sem mapa.</span></h2>
+<p class="lead">Quase ninguém perde o salário numa compra grande. Ele vai embora aos poucos, por três buracos:</p>
+<div class="furos">
+<div class="fu g1"><div class="ico"><svg viewBox="0 0 48 48"><path d="M8 20c0-7 7-11 16-11s16 4 16 11z" fill="#F59E0B"/><circle cx="17" cy="15" r="1.3" fill="#FEF3C7"/><circle cx="25" cy="13" r="1.3" fill="#FEF3C7"/><circle cx="31" cy="16" r="1.3" fill="#FEF3C7"/><rect x="6" y="22" width="36" height="4" rx="2" fill="#22C55E"/><rect x="7" y="27" width="34" height="5" rx="2.5" fill="#7C2D12"/><path d="M8 34h32c0 3-2 5-5 5H13c-3 0-5-2-5-5z" fill="#F59E0B"/></svg></div><div><b>Gastinhos</b><span>Lanche, app, taxa de entrega.</span></div></div>
+<div class="fu g2"><div class="ico"><svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="4" fill="#DC2626"/><rect x="5" y="17" width="38" height="5" fill="#7F1D1D"/><rect x="10" y="27" width="10" height="4" rx="1" fill="#FECACA"/><path d="M33 28l4 4m0-4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div><b>Juros</b><span>O mínimo do cartão vira bola de neve.</span></div></div>
+<div class="fu g3"><div class="ico"><svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="30" rx="4" fill="#fff" stroke="#CA8A04" stroke-width="2.5"/><rect x="7" y="10" width="34" height="9" rx="4" fill="#EAB308"/><rect x="14" y="6" width="3" height="8" rx="1.5" fill="#854D0E"/><rect x="31" y="6" width="3" height="8" rx="1.5" fill="#854D0E"/><text x="24" y="35" text-anchor="middle" font-family="P" font-weight="800" font-size="14" fill="#854D0E">!</text></svg></div><div><b>Contas surpresa</b><span>IPVA, IPTU, material escolar.</span></div></div>
+</div>
+
+<p>Quando você não vê esses buracos, parece que o dinheiro "some".</p>
+<button class="btn" data-go>CONTINUAR</button>
+</section>
+
+<section class="s" data-s="p3" data-q="p3">
+<h2>Quando você tenta se organizar, o que acontece?</h2>
+<button class="op" data-v="A"><em>🤷</em>Não sei por onde começar</button>
+<button class="op" data-v="B"><em>📝</em>Começo a anotar e largo em poucos dias</button>
+<button class="op" data-v="C"><em>📊</em>Não entendo nada de planilha</button>
+<button class="op" data-v="D"><em>✂️</em>Corto tudo e na semana seguinte estouro</button>
+</section>
+
+<section class="s" data-s="v2">
+<h2>O problema nunca foi você. <span class="g">Foi o método.</span></h2>
+<p class="lead">Planilha cheia de fórmula, app que só mostra o estrago e corte radical pedem esforço demais. Ninguém aguenta isso por 12 meses.</p>
+<div class="card"><b>O que os números mostram no Brasil</b>
+<div class="dado"><div class="ring2" style="--p:82%;--c:#DC2626"><span>82%</span></div><p>das famílias estão endividadas</p></div>
+<div class="dado"><div class="ring2" style="--p:85%;--c:#F97316"><span>85%</span></div><p>das dívidas estão no cartão de crédito</p></div>
+<div class="dado"><div class="ring2 big" style="--p:100%;--c:#7F1D1D"><span>400%</span></div><p>de juros ao ano no rotativo do cartão, ou mais</p></div>
+<small style="color:#64748B">Fonte: CNC, Pesquisa de Endividamento e Inadimplência do Consumidor (Peic), 2026.</small></div>
+<p class="lead">No Mapa você anota, a planilha faz a conta sozinha e mostra onde cortar.</p>
+<button class="btn" data-go>CONTINUAR</button>
+</section>
+
+<section class="s" data-s="p4" data-q="p4">
+<h2>Qual seria a sua maior vitória em 2027?</h2>
+<button class="op" data-v="terminar o mês com sobra"><em>💚</em>Terminar o mês com sobra</button>
+<button class="op" data-v="sair do cartão e das dívidas" data-k="juros"><em>🔓</em>Sair do cartão e das dívidas</button>
+<button class="op" data-v="montar uma reserva"><em>🐷</em>Montar uma reserva</button>
+<button class="op" data-v="dormir sem pensar em conta"><em>😴</em>Dormir sem pensar em conta</button>
+</section>
+
+<section class="s" data-s="v3">
+<h2>Imagine você <span class="g">daqui a 30 dias:</span></h2>
+<div class="fut"><div><em>📊</em><b>Sabe o que sobrou</b></div>
+<div><em>📅</em><b>Janeiro sem susto</b></div>
+<div><em>✂️</em><b>Corta só o que pesa</b></div>
+<div><em>😴</em><b>Dorme tranquilo</b></div></div>
+<div class="cmp"><div class="n"><h4>❌ SEM o Mapa</h4><p>O dinheiro "some"</p><p>Janeiro assusta</p><p>"Mês que vem eu me organizo"</p><p>Culpa a cada compra</p></div>
+<div class="y"><h4>✅ COM o Mapa</h4><p>Você vê para onde ele vai</p><p>Contas de janeiro no calendário</p><p>15 minutos por semana, hoje</p><p>Gasto planejado, sem culpa</p></div></div>
+<button class="btn" data-go>CONTINUAR</button>
+</section>
+
+<section class="s" data-s="p5" data-q="p5">
+<h2>Se existisse um jeito simples e barato de organizar o seu dinheiro, você começaria hoje?</h2>
+<button class="op" data-v="1"><em>👊</em>Sim, estou decidido(a)</button>
+<button class="op" data-v="2"><em>👍</em>Sim, se for fácil de seguir</button>
+<button class="op" data-v="3"><em>🔥</em>Com certeza, já passou da hora</button>
+</section>
+
+<section class="s" data-s="load"><div class="load"><div class="ring" id="ring"><span id="pc">0%</span></div><h2 id="lt">Analisando as suas respostas…</h2><p style="color:#3F5A49;margin:18px 0 8px;font-weight:600">Enquanto isso, veja quem já usa:</p><img id="lpr" src="img/print-1.webp" alt="Mensagem de cliente" style="width:100%;max-width:360px;border-radius:16px;transition:opacity .3s"></div></section>
+
+<section class="s" data-s="diag">
+<div class="alerta" id="dTit"></div>
+<div class="card"><b>Onde o seu dinheiro mais vaza</b>
+<div class="term"><label>☕ Gastinhos <span id="tg"></span></label><div><i id="bg"></i></div></div>
+<div class="term"><label>💳 Juros <span id="tj"></span></label><div><i id="bj"></i></div></div>
+<div class="term"><label>📅 Contas surpresa <span id="tc"></span></label><div><i id="bc"></i></div></div></div>
+<div class="card"><b>O que você nos contou</b><p id="dConta" style="margin:8px 0 0"></p></div>
+<div class="card"><b>Por onde começar no seu caso</b><ol class="pc" id="dPc"></ol></div>
+<p id="dFut" style="font-weight:600"></p>
+<button class="btn" data-go>VER MEU MAPA</button>
+</section>
+
+<section class="s" data-s="oferta">
+<h1>O seu Mapa do Recomeço 2027 <span class="g">está pronto.</span></h1>
+<p class="lead">Comece hoje com 15 minutos por semana.</p>
+<img class="mock" src="img/mockup-principal.webp" alt="">
+<h2>O que você recebe</h2><div class="bcard"><img src="img/fone-painel.webp" alt=""><div><small>ITEM 1</small><b>O aplicativo Mapa do Recomeço</b><p>Lance um gasto em segundos e veja na hora quanto sobrou.</p></div></div><div class="bcard"><img src="img/fone-mapa.webp" alt=""><div><small>ITEM 2</small><b>O mapa da sua jornada</b><p>Uma tarefa pequena por dia, com um lugar novo a cada 30 passos.</p></div></div><div class="bcard"><img src="img/fone-aulas.webp" alt=""><div><small>ITEM 3</small><b>24 aulas curtas</b><p>Do primeiro passo até sair das dívidas, no seu ritmo.</p></div></div><div class="bcard"><img src="img/mockup-caixa.webp" alt=""><div><small>ITEM 4</small><b>18 materiais para baixar</b><p>Folhas prontas para imprimir e preencher.</p></div></div><div class="bcard"><img src="img/painel.webp" alt=""><div><small>ITEM 5</small><b>Planilha 2027</b><p>Painel anual, 12 abas mensais e metas, no Excel ou no Google Planilhas.</p></div></div><div class="bcard"><img src="img/capaguia.webp" alt=""><div><small>ITEM 6</small><b>Guia do Método em 3 passos</b><p>Anotar, deixar calcular e ver onde cortar.</p></div></div>
+<h2 style="margin-top:22px">E mais 4 bônus no Completo</h2><div class="bcard"><img src="img/bonus-1.webp" alt=""><div><small>BÔNUS #1</small><b>12 Rendas Extras para 2027</b><p>12 mini-aulas para ganhar mais começando de casa.</p><span><s>R$ 27</s> <strong>GRÁTIS</strong></span></div></div><div class="bcard"><img src="img/bonus-2.webp" alt=""><div><small>BÔNUS #2</small><b>Calendário das Contas de Janeiro</b><p>IPVA, IPTU, matrícula e material no radar.</p><span><s>R$ 19</s> <strong>GRÁTIS</strong></span></div></div><div class="bcard"><img src="img/bonus-3.webp" alt=""><div><small>BÔNUS #3</small><b>Mapa de Metas 2027</b><p>Imprimível, para acompanhar o ano todo.</p><span><s>R$ 17</s> <strong>GRÁTIS</strong></span></div></div><div class="bcard"><img src="img/bonus-4.webp" alt=""><div><small>BÔNUS #4</small><b>Tutorial da Planilha</b><p>Passo a passo para começar a usar em minutos.</p><span><s>R$ 11</s> <strong>GRÁTIS</strong></span></div></div>
+<h2 style="margin-top:22px">Quem já usa, conta</h2>
+<div class="prints"><img src="img/print-1.webp" alt="Mensagem de cliente"><img src="img/print-2.webp" alt="Mensagem de cliente"></div>
+<div class="tbar">⏰ Essa oferta acaba em: <b id="tm">15:00</b></div>
+<div class="plano dest" style="margin-top:0;border-top-left-radius:0;border-top-right-radius:0"><span class="tag">MAIS ESCOLHIDO</span><h3>Plano Completo</h3><div class="stk"><div class="ln"><span>✅ Planilha Mapa do Recomeço 2027</span><span>R$ 67</span></div><div class="ln"><span>✅ Guia do Método em 3 passos</span><span>R$ 37</span></div><div class="ln"><span>🎁 Bônus 1: 12 Rendas Extras para 2027</span><span>R$ 27</span></div><div class="ln"><span>🎁 Bônus 2: Calendário das Contas de Janeiro</span><span>R$ 19</span></div><div class="ln"><span>🎁 Bônus 3: Mapa de Metas 2027</span><span>R$ 17</span></div><div class="ln"><span>🎁 Bônus 4: Tutorial da Planilha</span><span>R$ 11</span></div><div class="ln tot"><span>Total</span><span><s>R$ 178</s></span></div></div><div style="margin-top:10px;font-weight:700">Hoje, por apenas</div><div class="p">R$ 24,90</div><small>pagamento único · acesso na hora</small><a class="btn" href="https://checkout.wiven.com.br/checkout/cmy0joe9f028n01pus64cd8w4?offer=AMO2ZL5&code=direct">QUERO O PLANO COMPLETO</a><div class="trust"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Compra segura</span><span><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Acesso imediato</span><span><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>Garantia de 7 dias</span></div></div>
+<div class="plano"><h3>Plano Básico</h3><div class="stk"><div class="ln"><span>✅ Planilha Mapa do Recomeço 2027</span><span>R$ 67</span></div><div class="ln no"><span>❌ Guia do Método</span><span>—</span></div><div class="ln no"><span>❌ 4 bônus</span><span>—</span></div></div><div class="p" style="font-size:30px;margin-top:8px">R$ 17,90</div><a class="btn out" href="https://checkout.wiven.com.br/checkout/cmy0joe9f028n01pus64cd8w4?offer=J85GUG7&code=direct">QUERO SOMENTE O BÁSICO</a><div class="trust"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Compra segura</span><span><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Acesso imediato</span><span><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>Garantia de 7 dias</span></div></div>
+
+<div class="card gar"><svg viewBox="0 0 220 220" role="img" aria-label="Selo de garantia de 7 dias"><defs><linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".3" stop-color="#e8b923"/><stop offset=".55" stop-color="#fbe58a"/><stop offset=".8" stop-color="#b57a08"/><stop offset="1" stop-color="#f1cd4a"/></linearGradient><path id="ar" d="M110 110m-74 0a74 74 0 0 1 148 0"/><path id="ab" d="M110 110m-85 0a85 85 0 0 0 170 0"/></defs><path d="M210.0 110.0L217.6 119.4L208.5 127.4L214.3 138.0L204.0 144.2L207.9 155.6L196.6 160.0L198.5 171.9L186.6 174.3L186.4 186.4L174.3 186.6L171.9 198.5L160.0 196.6L155.6 207.9L144.2 204.0L138.0 214.3L127.4 208.5L119.4 217.6L110.0 210.0L100.6 217.6L92.6 208.5L82.0 214.3L75.8 204.0L64.4 207.9L60.0 196.6L48.1 198.5L45.7 186.6L33.6 186.4L33.4 174.3L21.5 171.9L23.4 160.0L12.1 155.6L16.0 144.2L5.7 138.0L11.5 127.4L2.4 119.4L10.0 110.0L2.4 100.6L11.5 92.6L5.7 82.0L16.0 75.8L12.1 64.4L23.4 60.0L21.5 48.1L33.4 45.7L33.6 33.6L45.7 33.4L48.1 21.5L60.0 23.4L64.4 12.1L75.8 16.0L82.0 5.7L92.6 11.5L100.6 2.4L110.0 10.0L119.4 2.4L127.4 11.5L138.0 5.7L144.2 16.0L155.6 12.1L160.0 23.4L171.9 21.5L174.3 33.4L186.4 33.6L186.6 45.7L198.5 48.1L196.6 60.0L207.9 64.4L204.0 75.8L214.3 82.0L208.5 92.6L217.6 100.6Z" fill="url(#o)"/><circle cx="110" cy="110" r="92" fill="#8a5a05"/><circle cx="110" cy="110" r="89" fill="url(#o)"/><circle cx="110" cy="110" r="63" fill="#fffaf0" stroke="#8a5a05" stroke-width="2.500"/><g font-family="P,sans-serif" font-weight="800" text-anchor="middle" fill="#4a2f02"><text font-size="17" letter-spacing="3"><textPath href="#ar" startOffset="50%">GARANTIA</textPath></text><text font-size="13.500" letter-spacing="2"><textPath href="#ab" startOffset="50%">RISCO ZERO</textPath></text><text x="110" y="124" font-size="68" letter-spacing="-2" fill="#8a5a05">7</text><text x="110" y="148" font-size="20" letter-spacing="2">DIAS</text></g></svg>
+<h3>Garantia de 7 dias, risco zero</h3><p>Entre, veja tudo e comece a usar. Se não for para você, devolvemos 100% do seu dinheiro.</p></div>
+<h2>Perguntas frequentes</h2>
+<details><summary>R$ 24,90 é só a entrada?</summary><p>Não. É pagamento único, sem mensalidade e sem assinatura.</p></details>
+<details><summary>Vem cobrança depois?</summary><p>Não. Você paga uma vez e o acesso é seu.</p></details>
+<details><summary>Preciso saber mexer em planilha?</summary><p>Não. O aplicativo faz as contas, e tem tutorial passo a passo.</p></details>
+<details><summary>Funciona no celular?</summary><p>Sim. O aplicativo abre no navegador do celular ou do computador, sem instalar nada.</p></details>
+<details><summary>Como eu recebo?</summary><p>Na hora, no e-mail da compra. Lá vem o link do aplicativo e os materiais.</p></details>
+<details><summary>Estou endividado. Serve para mim?</summary><p>Serve. Você escolhe "sair das dívidas" como objetivo, e as tarefas seguem essa ordem. Ele não negocia por você, mas te dá clareza e um plano.</p></details>
+<details><summary>Ganho pouco. Vale a pena?</summary><p>É justamente quando o dinheiro é curto que cada gasto pesa. O mapa mostra para onde ele está indo.</p></details>
+<details><summary>Quanto tempo por dia eu preciso?</summary><p>Uns 15 minutos por semana. Lançar um gasto leva segundos.</p></details>
+<details><summary>Já tentei me organizar e larguei. E agora?</summary><p>Aqui você não fica sozinho com uma planilha vazia. O mapa te dá uma tarefa pequena por dia e mostra quanto você já andou.</p></details>
+<details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso e recebe 100% de volta.</p></details>
+<p style="font-weight:700;text-align:center;margin-top:22px">A diferença entre quem termina o mês no verde e quem termina no vermelho não é sorte. É decidir hoje que o "mês que vem eu me organizo" acabou.</p>
+<a class="btn" href="https://checkout.wiven.com.br/checkout/cmy0joe9f028n01pus64cd8w4?offer=AMO2ZL5&code=direct">QUERO COMEÇAR 2027 NO VERDE</a>
+<p class="aviso">Este produto não garante resultados financeiros. Os resultados dependem do uso de cada pessoa.</p>
+</section>
+</main>
+<script>
+var S=[].slice.call(document.querySelectorAll('.s')),i=0,R={},K={},PB=[0,12,24,34,44,54,63,71,79,86,93,100];
+function show(n){S[i].classList.remove('on');i=n;S[i].classList.add('on');scrollTo(0,0);document.getElementById('pb').style.width=PB[Math.min(i,PB.length-1)]+'%';
+ if(S[i].dataset.s=='load')load();if(S[i].dataset.s=='diag')diag();if(S[i].dataset.s=='oferta')timer()}
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(i+1)}});
+document.querySelectorAll('.op').forEach(function(b){b.onclick=function(){var q=b.closest('.s').dataset.q;b.classList.add('sel');R[q]=b.dataset.v;R[q+'t']=b.textContent.replace(/^\S+/,'').trim();if(b.dataset.k)K[q]=b.dataset.k;setTimeout(function(){show(i+1)},280)}});
+function load(){var p=0,T=['Analisando as suas respostas…','Encontrando os buracos do seu mês…','Montando o seu mapa…'],r=document.getElementById('ring'),t=setInterval(function(){p+=1;r.style.setProperty('--p',p+'%');document.getElementById('pc').textContent=p+'%';document.getElementById('lt').textContent=T[Math.min(2,Math.floor(p/34))];if(p==50){var L=document.getElementById('lpr');L.style.opacity=0;setTimeout(function(){L.src='img/print-2.webp';L.style.opacity=1},300)}if(p>=100){clearInterval(t);setTimeout(function(){show(i+1)},300)}},80)}
+var PER={A:['O Recomeçador','Tem vontade, falta o primeiro passo.'],B:['O Apagador de Incêndio','Organiza no aperto e larga quando melhora.'],C:['O Gastador Invisível','Não vê os gastos, então eles não existem até a fatura.'],D:['O Cortador Radical','Corta demais, cansa e compensa depois.']};
+var TIT={adia:'🚨 VOCÊ ESTÁ ADIANDO O SEU RECOMEÇO',vaza:'🚨 O SEU DINHEIRO ESTÁ VAZANDO SEM VOCÊ VER',juros:'🚨 OS JUROS ESTÃO COMENDO O SEU SALÁRIO',jan:'🚨 JANEIRO ESTÁ CHEGANDO SEM PLANO'};
+var PC={A:['Passo 1 do guia: anotar uma semana','Painel anual','Mapa de metas'],B:['Regra dos 15 minutos por semana','Aba mensal no celular','Mapa de metas imprimível'],C:['Tutorial da planilha','A planilha faz a conta sozinha','Painel anual'],D:['Passo 3: ver onde cortar (só o que pesa)','Metas de 2027','Mini-aulas de renda extra']};
+function diag(){var t=R.p3||'A',k2=K.p2||'vaza';document.getElementById('dTit').textContent=TIT[k2];
+ var g=k2=='vaza'||K.p1=='culpa',j=k2=='juros'||K.p4=='juros',c=k2=='jan';if(!g&&!j&&!c)g=true;
+ [['g',g,'#F97316'],['j',j,'#DC2626'],['c',c,'#EAB308']].forEach(function(x){document.getElementById('t'+x[0]).textContent=x[1]?'ALTO':'médio';var b=document.getElementById('b'+x[0]);b.style.width=x[1]?'88%':'50%';b.style.background=x[1]?x[2]:'#94A3B8'});
+ document.getElementById('dConta').innerHTML='Você contou que no fim do mês sente <b>'+(R.p1||'aperto')+'</b>, que este mês disse <b>"'+(R.p2||'')+'"</b> e que a sua maior vitória seria <b>'+(R.p4||'terminar o mês com sobra')+'</b>. Isso é muito comum, e tem solução.';
+ var l=PC[t].slice();if(k2=='jan'){l.unshift('Calendário de contas de janeiro');l.pop()}document.getElementById('dPc').innerHTML=l.map(function(x){return'<li>'+x+'</li>'}).join('');
+ document.getElementById('dFut').textContent='Se nada mudar, daqui a 6 meses você vai estar dizendo a mesma frase: "'+(R.p2||'')+'".'}
+var tmOn;function timer(){if(tmOn)return;tmOn=1;var s=900,e=document.getElementById('tm');setInterval(function(){if(s>0)s--;e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}
+</script><script defer src="/_vercel/insights/script.js"></script>
+</body></html>
